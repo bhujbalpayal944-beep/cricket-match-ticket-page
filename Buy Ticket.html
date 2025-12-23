@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket ticket website</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <script src="https://code.jquery.com/jquery-3.3.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!--checkout section-->
+<style>
+    #qrCode {
+        width: 100px;
+        height: 100px;
+    }
+</style>
+<section id="checkout" class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center mb-4">Checkout</h2>
+        <div class="row">
+            <div class="col-md-6 mx-auto">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">Ticket Information</h5>
+                        <form id="checkoutForm">
+                            <div class="form-group">
+                                <label for="match">Match:</label>
+                                <select id="match" class="form-control" required>
+                                    <option value="">Select a match ticket and its price</option>
+                                    <option value="vip">VIP: 2500</option>
+                                    <option value="viip">VIIP: 2000</option>
+                                    <option value="regular">Regular: 1500</option>
+                                    <option value="premium">Premium: 1000</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="quantity">Quantity:</label>
+                                <input type="number" id="quantity" class="form-control" min="1" value="1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="name">Name:</label>
+                                <input type="text" id="name" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email:</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Proceed to Payment</button>
+                        </form>
+                        <div id="qrcode" class="mt-4 text-center"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </section>
+ <!-- Modal for QR code -->
+<div class="modal fade" id="qrCodeModal" tabindex="-1" role="dialog" aria-labelledby="qrCodeModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body text-center">
+                <img src="qr code.png" alt="QR Code" id="qrCode">
+                <button type="button" class="btn btn-primary mt-3" id="qrCodeOkBtn">OK</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        $('#checkoutForm').on('submit', function(e) {
+            e.preventDefault();
+            let matchPrice = parseInt($('#match').val());
+            let quantity = parseInt($('#quantity').val());
+            let totalPrice = matchPrice * quantity;
+            alert('Your Total Price: ' + '. Click OK to see the QR code.');
+
+            $('#qrCodeModal').modal('show');
+        });
+
+        $('#qrCodeOkBtn').on('click', function() {
+            $('#qrCodeModal').modal('hide');
+            alert('Payment successfully');
+            alert('Thank you, Ticket will be sent on your Email')
+        });
+    });
+</script>
+</body>
+  </html>
+  
